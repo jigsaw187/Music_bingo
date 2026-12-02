@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Format Music Bingo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0b2e;--card:#2a1450;--pink:#ff3d9a;--cyan:#27e1ff;--yel:#ffd93d;--txt:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0,#3b1a73,var(--bg) 60%);color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:16px 12px 40px}
+h1{font-family:Bungee,sans-serif;font-size:26px;line-height:1.1;margin:8px 0 2px;color:var(--yel)}
+.sub{color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.08em}
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tab{flex:1;padding:10px;border:0;border-radius:10px;background:var(--card);color:#fff;font:600 14px Inter;cursor:pointer}
+.tab.on{background:var(--pink)}
+.box{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.box a{color:var(--cyan)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pick button{width:36px;height:38px;border:0;border-radius:8px;background:var(--card);color:#fff;font:600 14px Inter;cursor:pointer}
+.pick button.on{background:var(--cyan);color:#111}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.sq{aspect-ratio:1;border:2px solid #4b2a8a;border-radius:8px;background:var(--card);color:#fff;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-family:Inter;overflow:hidden}
+.sq b{font-size:9.5px;line-height:1.15}
+.sq i{font-style:normal;font-size:7.5px;color:#c9b8ff;margin-top:3px;line-height:1.1}
+.sq.hit{background:var(--pink);border-color:var(--yel)}
+.sq.hit i{color:#fff}
+.sq.win{background:var(--yel);color:#111;border-color:#fff}
+.sq.win i{color:#333}
+.banner{display:none;margin:10px 0;padding:12px;border-radius:12px;background:var(--yel);color:#111;text-align:center;font:22px Bungee}
+.banner.show{display:block}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:11px;border:0;border-radius:10px;background:#4b2a8a;color:#fff;font:600 14px Inter;cursor:pointer}
+.dj li{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #4b2a8a;cursor:pointer;list-style:none}
+.dj{padding:0;margin:0}
+.dj li.done{opacity:.4;text-decoration:line-through}
+.dj .n{width:22px;color:var(--cyan);font-weight:600}
+.dj .chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--pink);flex:none}
+.dj li.done .chk{background:var(--pink)}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="sub">POP · HIP-HOP · LATIN · AFRO · K-POP</div>
+<h1>Music Bingo<br>Party Pack</h1>
+<div class="tabs"><button class="tab on" data-t="cards">My Card</button><button class="tab" data-t="dj">DJ Sheet</button><button class="tab" data-t="how">Rules</button></div>
+
+<div id="cards">
+ <div class="pick" id="pick"></div>
+ <div class="banner" id="banner">BINGO! 🎉</div>
+ <div class="grid" id="grid"></div>
+ <div class="row"><button class="btn" id="rand">🎲 New random card</button><button class="btn" id="reset">Clear marks</button></div>
+</div>
+
+<div id="dj" class="hide">
+ <div class="box">Tap a song when it plays to track what's been called. Times are start times from the set's identified tracklist.</div>
+ <ul class="dj" id="djl"></ul>
+</div>
+
+<div id="how" class="hide">
+ <div class="box"><b>TV mix (2 h 37 min):</b> DJ Kazho's open-format set from Blends Social Bar, Da Nang (<a href="https://www.youtube.com/watch?v=FFddc_VmB4g">YouTube</a>).</div>
+ <div class="box"><b>How to play:</b> Each player picks one 5×5 card (center is FREE). When a song comes on, anyone with that track takes a drink and taps the square to mark it. First to get 5 in a row (across, down, or diagonal) yells "Bingo!" and hands out a penalty drink.<br><br>Every card uses 24 of the 77 songs in the mix, so cards are all different. Drink responsibly.</div>
+</div>
+</div>
+<script>
+const D={"songs": [["0:00", "Shakira & Freshlyground", "Waka Waka"], ["0:39", "Earth, Wind & Fire", "September"], ["2:00", "Icona Pop ft. Charli XCX", "I Love It"], ["3:30", "PSY", "Gangnam Style"], ["4:59", "Aqua", "Barbie Girl"], ["6:25", "Justin Bieber", "Baby"], ["9:18", "Flo Rida ft. T-Pain", "Low"], ["10:46", "Cardi B", "Bodak Yellow"], ["12:29", "Wiz Khalifa", "We Dem Boyz"], ["14:01", "A$AP Ferg (Remix)", "Work"], ["15:36", "Waka Flocka Flame", "No Hands"], ["17:07", "Soulja Boy", "Crank That"], ["18:37", "Tommy Richman", "Million Dollar Baby"], ["20:25", "Waka Flocka Flame", "Grove St. Party"], ["22:00", "Central Cee", "Doja"], ["23:07", "Drake, Sexyy Red & SZA", "Rich Baby Daddy"], ["24:55", "Dua Lipa", "Physical"], ["26:05", "Black Eyed Peas", "Pump It"], ["28:23", "LISA", "Rockstar"], ["29:49", "Flo Rida", "GDFR"], ["31:10", "DJ Khaled", "All I Do Is Win"], ["32:24", "Shakira", "Hips Don't Lie"], ["35:01", "Daddy Yankee & Snow", "Con Calma"], ["36:37", "Nicky Jam & J Balvin", "X"], ["38:31", "Bad Bunny & Rauw Alejandro", "Party"], ["40:35", "J Balvin", "Ginza"], ["42:38", "DJ Snake, Ozuna, Megan Thee Stallion & LISA", "SG"], ["44:12", "Drake ft. Wizkid & Kyla", "One Dance"], ["45:49", "Aya Nakamura", "Djadja"], ["47:01", "Jennifer Lopez", "Jenny from the Block"], ["48:24", "Fifth Harmony", "Worth It"], ["50:25", "Lil Wayne ft. Doja Cat", "Shimmy"], ["51:12", "Tyga", "Ayy Macarena"], ["53:17", "Tones And I", "Dance Monkey"], ["55:39", "Jason Derulo", "Talk Dirty"], ["56:30", "Kendrick Lamar", "Not Like Us"], ["58:13", "Lil Jon & Ying Yang Twins", "Get Low"], ["59:38", "bbno$ & Rich Brian", "edamame"], ["1:00:49", "Dua Lipa", "Levitating"], ["1:02:25", "Bruno Mars", "24K Magic"], ["1:04:20", "Spice Girls", "Wannabe"], ["1:06:01", "Tinashe", "Nasty"], ["1:09:01", "Tony Production / Kerem Korten", "Gasolina (Edits)"], ["1:10:36", "Afro Bros, S.N.E & Stefflon Don", "Big Man Ting"], ["1:12:09", "Major League DJz & Major Lazer", "Koo Koo Fun"], ["1:13:25", "Lychy Jelly", "Boro Boro Satisfaction"], ["1:14:48", "Timbaland, Keri Hilson & D.O.E.", "The Way I Are"], ["1:17:22", "Tyla", "Water"], ["1:20:09", "King Promise ft. Young Jonn", "Terminator"], ["1:23:17", "Rema", "YAYO"], ["1:25:13", "Lojay & Sarz", "Monalisa"], ["1:27:13", "Black Eyed Peas", "My Humps"], ["1:29:00", "Skales & Onderkoffer", "Shake Body (Remix)"], ["1:31:25", "Lady Gaga", "Poker Face"], ["1:33:36", "Usher ft. Pitbull", "DJ Got Us Fallin' In Love"], ["1:34:37", "Taio Cruz", "Dynamite"], ["1:36:42", "Jung Kook & Latto", "Seven"], ["1:38:25", "Taylor Swift", "Love Story (Taylor's Version)"], ["1:40:13", "Carly Rae Jepsen", "Call Me Maybe"], ["1:42:06", "Dua Lipa", "Don't Start Now"], ["1:44:01", "Calvin Harris & Rihanna", "This Is What You Came For"], ["1:46:01", "Avicii", "Wake Me Up"], ["1:48:25", "Black Eyed Peas", "I Gotta Feeling"], ["1:50:24", "Justin Bieber", "Beauty And A Beat"], ["1:51:37", "Rihanna ft. Calvin Harris", "We Found Love"], ["1:53:26", "Drake", "Nokia"], ["1:54:54", "2NE1", "I Am the Best"], ["1:57:03", "Chris Brown", "Yeah 3x"], ["2:00:20", "Rihanna ft. David Guetta", "Right Now"], ["2:00:49", "BIGBANG", "Fantastic Baby"], ["2:02:25", "LMFAO", "Sexy and I Know It"], ["2:04:49", "Farruko", "Pepas"], ["2:07:01", "Usher ft. will.i.am", "OMG"], ["2:09:25", "Black Eyed Peas", "Boom Boom Pow"], ["2:11:49", "Naughty Boy & Sam Smith", "La La La"], ["2:14:01", "Doechii", "Anxiety"], ["2:35:01", "Drake", "God's Plan"]], "cards": [[24, 23, 47, 17, 49, 57, 5, 52, 4, 14, 38, 55, -1, 76, 35, 65, 16, 45, 9, 66, 18, 10, 74, 21, 19], [49, 58, 74, 3, 33, 42, 4, 29, 26, 44, 30, 27, -1, 32, 76, 39, 48, 12, 75, 65, 23, 69, 59, 6, 52], [75, 4, 6, 58, 60, 27, 43, 57, 47, 39, 67, 22, -1, 56, 40, 61, 11, 13, 76, 64, 3, 41, 26, 44, 8], [28, 35, 4, 8, 34, 25, 56, 60, 7, 14, 20, 13, -1, 46, 18, 2, 24, 72, 10, 22, 70, 33, 12, 29, 75], [0, 61, 49, 24, 70, 22, 14, 4, 10, 16, 74, 45, -1, 50, 37, 21, 15, 41, 76, 42, 75, 17, 60, 20, 57], [27, 31, 50, 75, 25, 33, 2, 23, 65, 35, 47, 71, -1, 15, 62, 34, 20, 39, 12, 43, 56, 45, 67, 38, 60], [41, 63, 14, 20, 3, 60, 70, 12, 38, 75, 15, 59, -1, 69, 53, 44, 48, 30, 37, 49, 65, 54, 57, 27, 17], [61, 3, 24, 39, 35, 22, 13, 1, 7, 20, 17, 67, -1, 56, 53, 29, 49, 52, 58, 69, 15, 6, 44, 48, 34], [52, 21, 71, 68, 45, 42, 63, 36, 23, 41, 15, 26, -1, 72, 73, 30, 47, 13, 44, 65, 76, 8, 24, 58, 9], [9, 59, 13, 60, 54, 26, 62, 65, 76, 23, 41, 8, -1, 33, 72, 7, 30, 67, 43, 37, 55, 58, 16, 36, 32], [7, 67, 36, 18, 63, 6, 28, 29, 50, 31, 35, 61, -1, 42, 65, 72, 75, 62, 10, 54, 69, 48, 17, 53, 1], [40, 57, 49, 23, 70, 36, 39, 38, 19, 12, 21, 25, -1, 54, 10, 9, 27, 61, 33, 8, 48, 11, 0, 43, 30], [46, 19, 3, 71, 73, 6, 27, 38, 24, 74, 50, 55, -1, 37, 33, 59, 1, 49, 30, 67, 26, 53, 68, 56, 4], [74, 30, 23, 27, 3, 56, 69, 6, 57, 45, 70, 31, -1, 47, 8, 44, 61, 22, 50, 73, 7, 49, 33, 41, 29], [0, 67, 31, 1, 19, 14, 59, 20, 45, 46, 41, 9, -1, 51, 3, 29, 33, 10, 70, 26, 72, 48, 65, 55, 35], [24, 14, 1, 35, 70, 8, 43, 41, 62, 37, 12, 27, -1, 26, 3, 60, 34, 10, 71, 51, 39, 0, 76, 29, 36], [30, 1, 41, 37, 10, 34, 16, 27, 49, 68, 4, 38, -1, 29, 64, 58, 3, 47, 20, 60, 6, 46, 39, 67, 70], [44, 24, 31, 39, 76, 55, 57, 61, 63, 72, 74, 33, -1, 56, 59, 40, 27, 12, 17, 50, 35, 34, 62, 10, 69], [27, 31, 46, 19, 35, 13, 25, 51, 69, 45, 75, 20, -1, 58, 14, 3, 70, 10, 73, 66, 50, 17, 21, 52, 56], [72, 44, 3, 28, 64, 45, 51, 1, 50, 30, 71, 26, -1, 48, 60, 22, 11, 69, 29, 76, 46, 21, 33, 62, 31]]};
+const $=s=>document.querySelector(s);
+let cur=0;
+function newRandom(){const a=[...Array(D.songs.length).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const c=a.slice(0,24);c.splice(12,0,-1);return c}
+let rc=null;try{rc=JSON.parse(localStorage.getItem("bingoRandomCard"))}catch(e){}
+if(!Array.isArray(rc)||rc.length!==25)rc=newRandom();
+const R=D.cards.length;D.cards.push(rc);
+const marks=D.cards.map(()=>new Set([12]));
+const lines=[];
+for(let r=0;r<5;r++)lines.push([0,1,2,3,4].map(c=>r*5+c));
+for(let c=0;c<5;c++)lines.push([0,1,2,3,4].map(r=>r*5+c));
+lines.push([0,6,12,18,24],[4,8,12,16,20]);
+function render(){
+  const g=$("#grid");g.innerHTML="";
+  const m=marks[cur];
+  const win=new Set();
+  lines.forEach(l=>{if(l.every(i=>m.has(i)))l.forEach(i=>win.add(i))});
+  D.cards[cur].forEach((si,i)=>{
+    const [,a,t]=si<0?["","","FREE"]:D.songs[si];
+    const b=document.createElement("button");
+    b.className="sq"+(m.has(i)?" hit":"")+(win.has(i)?" win":"");
+    b.innerHTML="<b></b><i></i>";b.children[0].textContent=t;b.children[1].textContent=a;
+    b.onclick=()=>{if(i===12)return;m.has(i)?m.delete(i):m.add(i);try{localStorage.setItem("bingo"+cur,JSON.stringify([...m]))}catch(e){};render()};
+    g.appendChild(b);
+  });
+  $("#banner").classList.toggle("show",win.size>0);
+  document.querySelectorAll("#pick button").forEach((b,i)=>b.classList.toggle("on",i===cur));
+}
+D.cards.forEach((_,i)=>{
+  try{const s=localStorage.getItem("bingo"+i);if(s)JSON.parse(s).forEach(x=>marks[i].add(x))}catch(e){}
+  const b=document.createElement("button");b.textContent=i===R?'🎲':i+1;b.onclick=()=>{cur=i;render()};$("#pick").appendChild(b);
+});
+$("#rand").onclick=()=>{D.cards[R]=newRandom();marks[R]=new Set([12]);try{localStorage.setItem("bingoRandomCard",JSON.stringify(D.cards[R]));localStorage.removeItem("bingo"+R)}catch(e){};cur=R;render()};
+try{localStorage.setItem("bingoRandomCard",JSON.stringify(D.cards[R]))}catch(e){}
+$("#reset").onclick=()=>{marks[cur].clear();marks[cur].add(12);try{localStorage.removeItem("bingo"+cur)}catch(e){};render()};
+const dj=new Set();
+D.songs.forEach(([tm,a,t],i)=>{
+  const li=document.createElement("li");
+  li.innerHTML='<span class="n">'+(i+1)+'</span><span class="chk"></span><span></span>';
+  li.lastChild.textContent=t+" — "+a+"  ("+tm+")";
+  li.onclick=()=>{li.classList.toggle("done")};
+  $("#djl").appendChild(li);
+});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  ["cards","dj","how"].forEach(id=>$("#"+id).classList.toggle("hide",id!==t.dataset.t));
+});
+render();
+</script></body></html>
